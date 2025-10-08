@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Manicuras | Estudio Nails{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <a href="/cuentas/login/" class="btn btn-pastel btn-lg" style="min-width:180px;">Iniciar Sesión</a>
+    </div>
+    <h2 class="mb-4" style="color:#b96fa2;">Manicuras de Estudio Nails</h2>
+    {% if mensaje %}
+        <div class="alert alert-success mt-3">{{ mensaje }}</div>
+    {% endif %}
+    {% if manicuras %}
+        <ul class="list-group mt-4">
+        {% for manicura in manicuras %}
+                <li class="list-group-item">
+                    {% if manicura.usuario and manicura.usuario.avatar %}
+                        <img src="{{ manicura.usuario.avatar.url }}" alt="Avatar" class="rounded-circle me-2" style="width:48px; height:48px; object-fit:cover; border:2px solid #b96fa2;">
+                    {% else %}
+                        <img src="/media/avatars/default.svg" alt="Avatar" class="rounded-circle me-2" style="width:48px; height:48px; object-fit:cover; border:2px solid #b96fa2;">
+                    {% endif %}
+                    <strong>{{ manicura.nombre }}</strong>
+                    {% if manicura.telefono %} | <span style="color:#b96fa2;">{{ manicura.telefono }}</span>{% endif %}
+                    {% if manicura.email %} | <span style="color:#a67ea6;">{{ manicura.email }}</span>{% endif %}
+                    {% if manicura.especialidad %} | <span style="color:#a67ea6;">{{ manicura.especialidad }}</span>{% endif %}
+                    {% if manicura.bio %}<br><span style="color:#6fa2b9;">Bio: {{ manicura.bio }}</span>{% endif %}
+                    <div class="mt-2 text-end">
+                        <a href="{% url 'editar_manicura' pk=manicura.id %}" class="btn btn-sm btn-primary">Editar</a>
+                        <a href="{% url 'eliminar_manicura' pk=manicura.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+                    </div>
+                </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <div class="alert alert-info mt-4">No hay manicuras registradas.</div>
+    {% endif %}
+    <a href="/" class="btn btn-secondary mt-4">Volver al inicio</a>
+</div>
+{% endblock %}

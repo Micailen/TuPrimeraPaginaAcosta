@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow-lg border-0 p-4" style="background: linear-gradient(120deg, #fff6fa 80%, #ffe0ec 100%);">
+                <h2 class="mb-4 text-center" style="color:#b96fa2; font-weight:bold; letter-spacing:1px;">Crear/Editar Página</h2>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_titulo" class="form-label" style="color:#730c73; font-weight:500;">Título</label>
+                        {{ form.titulo }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_subtitulo" class="form-label" style="color:#730c73; font-weight:500;">Subtítulo</label>
+                        {{ form.subtitulo }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_texto" class="form-label" style="color:#730c73; font-weight:500;">Texto</label>
+                        {{ form.texto }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_imagen" class="form-label" style="color:#730c73; font-weight:500;">Agregar imagen</label>
+                        {{ form.imagen }}
+                    </div>
+                    <button type="submit" class="btn w-100" style="background: #ffe0ec; color: #730c73; font-weight:bold; border: 2px solid #b96fa2; border-radius: 8px;">Guardar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

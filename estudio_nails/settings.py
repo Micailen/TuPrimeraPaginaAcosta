@@ -1,3 +1,5 @@
+# Redirección personalizada para login
+LOGIN_URL = '/cuentas/login/'
 """
 Django settings for estudio_nails project.
 
@@ -31,12 +33,15 @@ def get_secret (key_name: str):
         raise ImproperlyConfigured(f"Set the {key_name} environment variable")
 
 
-SECRET_KEY = get_secret("DJANGO_SECRET_KEY")
 
-
-#'django-insecure-b6s8o(&*hgyf677(zwka=hmfzjr^dkdz2#0jc)_w$&$$ap^zly' 
+# Permitir valor por defecto para desarrollo si la variable de entorno no está definida
+try:
+    SECRET_KEY = get_secret("DJANGO_SECRET_KEY")
+except ImproperlyConfigured:
+    SECRET_KEY = 'django-insecure-b6s8o(&*hgyf677(zwka=hmfzjr^dkdz2#0jc)_w$&$$ap^zly'
 
 # SECURITY WARNING: don't run with debug turned on in production!
+
 DEBUG = True
 
 ALLOWED_HOSTS = []
@@ -51,7 +56,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'nails_app',
+    'nails_app', 
+    'cuentas', 
+    'comentarios',
+    'posts',
 ]
 
 MIDDLEWARE = [
@@ -126,12 +134,32 @@ USE_I18N = True
 USE_TZ = True
 
 
+
+
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
-
 STATIC_URL = 'static/'
+import os
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, "static"),
+]
+
+# Media files (fotos de perfil, etc)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+AUTH_USER_MODEL = 'cuentas.UsuarioPersonalizado'
+
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']    
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+LOGIN_REDIRECT_URL = 'profile'
+LOGOUT_REDIRECT_URL = 'index' 

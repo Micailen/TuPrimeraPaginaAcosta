@@ -4,17 +4,53 @@
     <meta charset="UTF-8">
     <title>{% block title %}Estudio Nails{% endblock %}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #fceabb 0%, #c05b85 100%);
+            min-height: 100vh;
+        }
+        .navbar {
+            background: #ffe0ec !important;
+        }
+        .navbar-brand {
+            color: #b96fa2 !important;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        .card-pastel {
+            background: #fff6fa;
+            border: none;
+            box-shadow: 0 2px 8px #f8b6d2aa;
+        }
+        .btn-pastel {
+            background: #b96fa2;
+            color: #fff;
+            border: none;
+        }
+        .btn-pastel:hover {
+            background: #f8b6d2;
+            color: #b96fa2;
+        }
+    </style>
 </head>
 <body>
-    <nav class="navbar navbar-light bg-light mb-4">
-        <div class="container-fluid">
+    <nav class="navbar navbar-light mb-4">
+        <div class="container-fluid d-flex justify-content-between align-items-center">
             <a class="navbar-brand" href="/">Estudio Nails</a>
+            <div class="d-flex gap-2 ms-auto">
+                <a href="/buscar_servicio/" class="btn btn-pastel btn-lg" style="min-width:130px;">Servicios</a>
+                <a href="/clientes/" class="btn btn-pastel btn-lg" style="min-width:130px;">Clientes</a>
+                <a href="/turnos/" class="btn btn-pastel btn-lg" style="min-width:130px;">Turnos</a>
+                <a href="/manicuras/" class="btn btn-pastel btn-lg" style="min-width:130px;">Manicura</a>
+                <a href="/nosotras/" class="btn btn-outline-secondary btn-lg" style="min-width:130px; border-color:#b96fa2; color:#b96fa2;">Sobre Nosotras</a>
+                <a href="/pages/" class="btn btn-pastel btn-lg" style="min-width:130px;">Novedades</a>
+            </div>
         </div>
     </nav>
     <div class="container">
         {% block content %}
         {% endblock %}
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </body>
 </html>

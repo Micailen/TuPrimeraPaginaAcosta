@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8">
+            <div class="card shadow border-0 p-4" style="background:#fff6fa;">
+                {% if post.imagen %}
+                    <img src="{{ post.imagen.url }}" class="img-fluid mb-3" alt="{{ post.titulo }}" style="max-height:300px; object-fit:cover; border-radius:8px;">
+                {% endif %}
+                <h2 style="color:#b96fa2; font-weight:bold;">{{ post.titulo }}</h2>
+                <h5 style="color:#730c73;">{{ post.subtitulo }}</h5>
+                <p class="text-muted">Fecha: {{ post.fecha }}</p>
+                <p class="mt-3" style="color:#730c73;">{{ post.texto }}</p>
+                <div class="d-flex gap-2 mt-3">
+                    {% if user.is_authenticated %}
+                            <a href="{% url 'post_update' post.pk %}" class="btn btn-outline-primary" style="border-color:#b96fa2; color:#b96fa2;">Editar</a>
+                            <a href="{% url 'post_delete' post.pk %}" class="btn btn-outline-danger" style="border-color:#b96fa2; color:#b96fa2;">Borrar</a>
+                    {% endif %}
+                    <a href="{% url 'post_list' %}" class="btn btn-pastel" style="color:#730c73; border:2px solid #b96fa2;">Volver al listado</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

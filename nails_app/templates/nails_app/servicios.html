@@ -1,9 +1,40 @@
 {% extends 'base.html' %}
 {% block title %}Servicios | Estudio Nails{% endblock %}
 {% block content %}
-<div class="text-center mt-5">
-    <h2 class="mb-4">Nuestros Servicios</h2>
-    <p class="lead">Descubre los servicios que ofrecemos en Estudio Nails. Para potenciar la belleza de tus uñas, dándoles cuidado y estilo.</p>
-    <a href="/crear_servicio/" class="btn btn-info mb-3">Agregar nuevo servicio</a>
+<div class="container mt-5" style="max-width:900px;">
+    <div class="text-center mb-4">
+        <h2 class="fw-bold" style="color:#b96fa2; letter-spacing:1px;">Nuestros Servicios</h2>
+        <div style="height:4px; width:80px; background:#f8b6d2; margin:0 auto 18px auto; border-radius:2px;"></div>
+        <p class="lead" style="color:#730c73;">Descubre los servicios que ofrecemos en Estudio Nails para potenciar la belleza de tus uñas, dándoles cuidado y estilo.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+        <div class="col-12 col-md-4">
+            <div class="card card-pastel shadow-lg h-100">
+                <div class="card-body text-center">
+                    <img src="https://img.icons8.com/color/96/000000/nail-polish.png" alt="Semipermanente" style="width:70px; margin-bottom:10px;">
+                    <h5 class="card-title" style="color:#b96fa2;">Esmaltado Semipermanente</h5>
+                    <p class="card-text">Color intenso y brillo duradero por semanas. Ideal para quienes buscan practicidad y elegancia sin dañar la uña natural.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card card-pastel shadow-lg h-100">
+                <div class="card-body text-center">
+                    <img src="https://img.icons8.com/color/96/000000/nail-polish-remover.png" alt="Gel" style="width:70px; margin-bottom:10px;">
+                    <h5 class="card-title" style="color:#b96fa2;">Esculpidas en Gel</h5>
+                    <p class="card-text">Uñas resistentes, flexibles y con acabado natural. Perfectas para alargar, reforzar y crear diseños personalizados.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-4">
+            <div class="card card-pastel shadow-lg h-100">
+                <div class="card-body text-center">
+                    <img src="https://img.icons8.com/color/96/000000/nail-polish-bottle.png" alt="Acrílico" style="width:70px; margin-bottom:10px;">
+                    <h5 class="card-title" style="color:#b96fa2;">Esculpidas en Acrílico</h5>
+                    <p class="card-text">Máxima durabilidad y versatilidad. Ideales para quienes buscan uñas fuertes, largas y con diseños impactantes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 {% endblock %}

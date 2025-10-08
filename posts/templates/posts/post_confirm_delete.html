@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card shadow border-0 p-4" style="background:#fff6fa;">
+                <h2 class="mb-4 text-center" style="color:#b96fa2; font-weight:bold;">¿Seguro que quieres borrar esta página?</h2>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <strong style="color:#730c73;">{{ object.titulo }}</strong>
+                        <p style="color:#730c73;">{{ object.subtitulo }}</p>
+                    </div>
+                    <button type="submit" class="btn w-100" style="background: #ffe0ec; color: #730c73; font-weight:bold; border: 2px solid #b96fa2; border-radius: 8px;">Confirmar borrado</button>
+                    <a href="{% url 'post_detail' object.code %}" class="btn w-100 mt-2" style="background: #fff6fa; color: #b96fa2; border: 2px solid #b96fa2;">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
