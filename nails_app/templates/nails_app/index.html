@@ -1,19 +1,124 @@
 {% extends 'base.html' %}
 {% block title %}Inicio | Estudio Nails{% endblock %}
+{% block boton_manicura %}{% endblock %}
+
+{% load static %}
 {% block content %}
-<div class="text-center mt-5">
-    <h1 class="display-4 mb-3">¡Bienvenida a Estudio Nails!</h1>
-    <p class="lead mb-4">Tu lugar para el cuidado de tus uñas perfectas, modernas y a la moda. Reserva tu turno, consulta nuestros servicios y sé parte de nuestra comunidad de clientas felices.</p>
-    <div class="row justify-content-center">
-        <div class="col-12 col-md-4 mb-3">
-            <a href="/clientes/" class="btn btn-success btn-lg w-100">Clientes</a>
-        </div>
-        <div class="col-12 col-md-4 mb-3">
-            <a href="/servicios/" class="btn btn-info btn-lg w-100">Servicios</a>
-        </div>
-        <div class="col-12 col-md-4 mb-3">
-            <a href="/turnos/" class="btn btn-primary btn-lg w-100">Turnos</a>
+
+<div class="container mt-5">
+    <!-- SOLO los botones superiores en base.html, NO duplicar aquí -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="display-4 mb-0" style="color:#b96fa2;">¡Bienvenida a Estudio Nails!</h1>
+    </div>
+    <p class="lead mb-4 text-center" style="color:#730c73;">Tu lugar para el cuidado de tus uñas perfectas, modernas y a la moda. Reserva tu turno, consulta nuestros servicios y sé parte de nuestra comunidad de clientas felices.</p>
+
+    <div class="row justify-content-center mb-4">
+        <div class="col-12 col-md-10">
+            <div class="card shadow-lg border-0 p-4" style="background: linear-gradient(120deg, #fff6fa 80%, #ffe0ec 100%);">
+                <div class="d-flex align-items-center mb-3">
+                    <span style="font-size:2.5rem; color:#b96fa2; margin-right: 15px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-gem" viewBox="0 0 16 16">
+                          <path d="M3.1.5a1 1 0 0 0-.78.375l-2.5 3A1 1 0 0 0 0 4.5V5a1 1 0 0 0 .21.61l7.5 9a1 1 0 0 0 1.58 0l7.5-9A1 1 0 0 0 16 5v-.5a1 1 0 0 0-.32-.725l-2.5-3A1 1 0 0 0 12.9.5H3.1Zm.66 1h8.48l2.08 2.5H1.56L3.76 1.5ZM1 5.12V5h14v.12l-7 8.4-7-8.4Z"/>
+                        </svg>
+                    </span>
+                    <h4 class="mb-0" style="color:#b96fa2; font-weight:bold; letter-spacing:1px;">Sobre Estudio Nails</h4>
+                </div>
+                <p class="fs-5" style="color:#730c73;">En <span style="font-weight:bold; color:#b96fa2;">Estudio Nails</span> nos especializamos en el cuidado y embellecimiento de tus uñas, ofreciendo un ambiente cálido, profesional y seguro. Nuestro equipo está formado por manicuras capacitadas y apasionadas por las últimas tendencias y técnicas.</p>
+                <ul class="list-unstyled mb-3">
+                    <li class="mb-2"><span style="color:#b96fa2; font-size:1.2em;">&#10003;</span> Atención personalizada y asesoramiento en cada visita.</li>
+                    <li class="mb-2"><span style="color:#b96fa2; font-size:1.2em;">&#10003;</span> Materiales de alta calidad y esterilización rigurosa.</li>
+                    <li class="mb-2"><span style="color:#b96fa2; font-size:1.2em;">&#10003;</span> Amplia variedad de servicios: semipermanente, gel, acrílico, nail art y más.</li>
+                    <li class="mb-2"><span style="color:#b96fa2; font-size:1.2em;">&#10003;</span> Promociones y combos especiales para clientas frecuentes.</li>
+                    <li class="mb-2"><span style="color:#b96fa2; font-size:1.2em;">&#10003;</span> Ubicación céntrica y turnos flexibles.</li>
+                </ul>
+                <p class="mb-0 fs-5" style="color:#b96fa2; font-weight:500;">¡Te invitamos a vivir la experiencia Estudio Nails y lucir unas manos increíbles!</p>
+            </div>
         </div>
     </div>
+    <div class="mb-4">
+        <form method="get" action="/buscar_servicio/" class="d-inline-block">
+            <div class="input-group">
+                <input type="text" name="nombre" class="form-control" placeholder="Buscar Info. Servicio ">
+                <button type="submit" class="btn btn-primary">Buscar</button>
+            </div>
+        </form>
+    </div>
+    <div class="row justify-content-center mb-5">
+        <div class="col-12 col-md-10">
+            <div id="carruselUnas" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="/media/nails/acrilico.webp" class="d-block w-100" alt="Uñas acrílico 1">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/media/nails/acrilico_2.webp" class="d-block w-100" alt="Uñas acrílico 2">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/media/nails/bigstock-205505659-1170x600.jpg" class="d-block w-100" alt="Uñas bigstock">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/media/nails/disenos-de-unas-acrilicas.jpg" class="d-block w-100" alt="Diseños de uñas acrílicas">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/media/nails/e9d66da2aae375423cf28ae8bfd7c32c.jpg" class="d-block w-100" alt="Uñas coloridas">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/media/nails/unas-con-semipermanente-17.jpg" class="d-block w-100" alt="Uñas semipermanente 1">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/media/nails/unas-semipermanentes-coloridas-en-manos.jpg" class="d-block w-100" alt="Uñas semipermanentes coloridas">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/media/nails/unas-semipermanentes-de-mariposa-939x1024.jpg" class="d-block w-100" alt="Uñas mariposa">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carruselUnas" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carruselUnas" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Siguiente</span>
+                </button>
+            </div>
+        </div>
+    </div>
+        <div class="row justify-content-center mb-5">
+            <div class="col-12 col-md-10">
+                <div class="card shadow border-0 p-4 mb-4" style="background: #fff6fa;">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="mb-0" style="color:#b96fa2;">Comentarios de nuestras clientas</h3>
+                        <a href="/comentarios/dejar/" class="btn" style="background: #ffe0ec; color: #730c73; font-weight:bold; border: 2px solid #b96fa2; border-radius: 8px;">
+                            Agrega tu opinión
+                        </a>
+                    </div>
+                    {% if comentarios %}
+                        {% for comentario in comentarios %}
+                            <div class="mb-4 border-bottom pb-3">
+                                <div class="d-flex align-items-center mb-2">
+                                    <strong style="color:#730c73;">{{ comentario.usuario.email }}</strong>
+                                    <span class="ms-3">
+                                        {% for i in "12345"|slice:":comentario.calificacion" %}
+                                            <span style="color:#b96fa2; font-size:1.2em;">&#9733;</span>
+                                        {% endfor %}
+                                        {% for i in "12345"|slice:"comentario.calificacion:" %}
+                                            <span style="color:#ccc; font-size:1.2em;">&#9733;</span>
+                                        {% endfor %}
+                                    </span>
+                                </div>
+                                <div class="mb-1"><em>Servicio: {{ comentario.servicio }} | Manicura: {{ comentario.manicura }}</em></div>
+                                <div class="mb-2">{{ comentario.texto }}</div>
+                                <div class="text-muted" style="font-size:0.9em;">{{ comentario.fecha|date:"d/m/Y H:i" }}</div>
+                                {% if user.is_authenticated and user.manicura %}
+                                    <a href="{% url 'borrar_comentario' comentario.id %}" class="btn btn-danger btn-sm mt-2">Borrar</a>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted">Todavía no hay comentarios publicados.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
 </div>
 {% endblock %}

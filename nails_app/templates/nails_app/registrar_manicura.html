@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Registrar Manicura | Estudio Nails{% endblock %}
+{% block content %}
+<div class="container mt-5" style="max-width:600px;">
+    <div class="card card-pastel shadow-lg p-4">
+        <h2 class="mb-4" style="color:#b96fa2;">Registrar Manicura</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-success">Registrar</button>
+            <a href="/" class="btn btn-secondary ms-2">Volver al inicio</a>
+        </form>
+        {% if mensaje %}
+            <div class="alert alert-success mt-3">{{ mensaje }}</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

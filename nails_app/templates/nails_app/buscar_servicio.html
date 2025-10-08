@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Buscar Servicio{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    {% if nombre %}
+        <h2>Resultados de la búsqueda de servicios</h2>
+        <p>Buscaste: <strong>{{ nombre }}</strong></p>
+        {% if resultados %}
+            <ul class="list-group mt-3">
+                {% for servicio in resultados %}
+                    <li class="list-group-item">
+                        <strong>{{ servicio.nombre }}</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="alert alert-info mt-3">No se encontraron servicios con ese nombre.</div>
+        {% endif %}
+    {% endif %}
+    <div class="mt-4">
+        <h5 class="mb-3" style="color:#b96fa2;">Servicios que ofrecemos:</h5>
+        <div class="row g-3 justify-content-center">
+            <div class="col-12 col-md-4">
+                <div class="card card-pastel shadow-sm h-100" style="background: #fff6fa; border: 2px solid #f8b6d2;">
+                    <div class="card-body text-center">
+                        <img src="https://img.icons8.com/color/96/000000/nail-polish.png" alt="Semipermanente" style="width:60px; margin-bottom:10px;">
+                        <h6 class="card-title mb-2" style="color:#b96fa2; font-weight:bold;">Esmaltado Semipermanente</h6>
+                        <p class="card-text small" style="color:#730c73;">Color intenso y brillo duradero por semanas. Ideal para quienes buscan practicidad y elegancia sin dañar la uña natural.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card card-pastel shadow-sm h-100" style="background: #ffe0ec; border: 2px solid #f8b6d2;">
+                    <div class="card-body text-center">
+                        <img src="https://img.icons8.com/color/96/000000/nail-polish.png" alt="Gel" style="width:60px; margin-bottom:10px;">
+                        <h6 class="card-title mb-2" style="color:#b96fa2; font-weight:bold;">Esculpidas en Gel</h6>
+                        <p class="card-text small" style="color:#730c73;">Uñas resistentes, flexibles y con acabado natural. Perfectas para alargar, reforzar y crear diseños personalizados.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-4">
+                <div class="card card-pastel shadow-sm h-100" style="background: #f8e6f4; border: 2px solid #f8b6d2;">
+                    <div class="card-body text-center">
+                        <img src="https://img.icons8.com/color/96/000000/nail-polish.png" alt="Acrílico" style="width:60px; margin-bottom:10px;">
+                        <h6 class="card-title mb-2" style="color:#b96fa2; font-weight:bold;">Esculpidas en Acrílico</h6>
+                        <p class="card-text small" style="color:#730c73;">Máxima durabilidad y versatilidad. Ideales para quienes buscan uñas fuertes, largas y con diseños impactantes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="/" class="btn btn-secondary mt-4">Volver al inicio</a>
+</div>
+{% endblock %}

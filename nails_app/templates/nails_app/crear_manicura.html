@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Agregar Manicura{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4" style="color:#b96fa2;">Agregar Manicura</h2>
+    {% if mensaje %}
+        <div class="alert alert-success">{{ mensaje }}</div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a href="{% url 'manicuras' %}" class="btn btn-secondary ms-2">Cancelar</a>
+    </form>
+</div>
+{% endblock %}
